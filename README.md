@@ -131,8 +131,3 @@ The following changes meet that bar without expanding the agent set:
   sends `achieve report_fault(projector)` to `roomR103`. Mirrors the
   role the `FaultReporter` Java class played in the JADE second project.
 
-## Reading the report
-
-`Project_Report.pdf` is the deliverable; `Project_Report.docx` is the
-same content in editable Word form (use it if you want to drop in
-fresh screenshots before submission).
