@@ -1,0 +1,11 @@
+# Gradle build artefacts
+.gradle
+build
+.kotlin
+
+# Generated reports (not source code, kept out of the repo)
+Project_Report.pdf
+Project_Report.docx
+
+# Runtime output captured by the user, not source
+run.log

@@ -1,0 +1,53 @@
+// ───────────────────────────────────────────────────────────────────
+// Smart Campus Space Coordination System
+// MAS configuration for two scenarios:
+//   Scenario 1 - normal lecture room allocation
+//   Scenario 4 - equipment fault and re-planning
+// ───────────────────────────────────────────────────────────────────
+//
+// NOTE on naming: each room's room_id is set equal to its agent name
+// (e.g. roomR101) so the scheduler's broadcast_replan plan can compare
+// "the room I just got a fault from" with "the rooms I am broadcasting
+// to" using the same atom on both sides.
+// ───────────────────────────────────────────────────────────────────
+
+mas campus {
+
+    // The user issuing the booking request.
+    agent user1 : user.asl {
+        beliefs: need_room(60, "10:00", projector)
+    }
+
+    // Central coordinator.
+    agent scheduler : scheduler.asl
+
+    // Four rooms; only roomR103 and roomR104 are large enough for 60
+    // people and have a projector. Two suitable rooms ensure the
+    // re-plan after the fault has somewhere to go.
+    agent roomR101 : room.asl {
+        beliefs: room_id(roomR101), capacity(40),
+                 has_equipment(whiteboard), status(available)
+    }
+
+    agent roomR102 : room.asl {
+        beliefs: room_id(roomR102), capacity(30),
+                 has_equipment(whiteboard), status(available)
+    }
+
+    agent roomR103 : room.asl {
+        beliefs: room_id(roomR103), capacity(80),
+                 has_equipment(projector), status(available)
+    }
+
+    agent roomR104 : room.asl {
+        beliefs: room_id(roomR104), capacity(70),
+                 has_equipment(projector), status(available)
+    }
+
+    // Operator-side helper that waits for the initial booking to finish
+    // and then injects an equipment fault into whichever room was
+    // actually booked (queried at runtime via askOne).
+    agent fault_reporter : fault_reporter.asl
+
+    asl-path: "src/campus/agents"
+}
